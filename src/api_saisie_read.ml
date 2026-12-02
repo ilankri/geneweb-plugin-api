@@ -1199,7 +1199,7 @@ let pers_to_piqi_person
       notes = transform_empty_string_to_None (fill_notes conf base p p_auth is_main_person gen_p);
       psources = transform_empty_string_to_None psources;
       has_sources;
-      titles = List.map (Api_util.title_to_piqi_title ~conf) (Api_privacy_filter.titles privacy conf base p);
+      titles = List.map (Api_util.title_to_saisie_read_piqi_title ~conf) (Api_privacy_filter.titles privacy conf base p);
       related = get_related_piqi conf base p base_prefix pers_to_piqi_simple_person simple_relation_person_constructor;
       rparents = get_rparents_piqi base conf base_prefix gen_p pers_to_piqi_simple_person simple_relation_person_constructor;
       father;
@@ -1377,7 +1377,7 @@ let rec pers_to_piqi_fiche_person
         families = if return_simple_attributes && not simple_graph_info then fill_families conf base p else [];
         father = if return_simple_attributes then father else None;
         mother = if return_simple_attributes then mother else None;
-        titles = if not simple_graph_info then List.map (Api_util.title_to_piqi_title ~conf) (Api_privacy_filter.titles privacy conf base p) else [];
+        titles = if not simple_graph_info then List.map (Api_util.title_to_saisie_read_piqi_title ~conf) (Api_privacy_filter.titles privacy conf base p) else [];
         related = if return_simple_attributes then get_related_piqi conf base p base_prefix pers_to_piqi_simple_person simple_relation_person_constructor else [];
         rparents = if return_simple_attributes then get_rparents_piqi base conf base_prefix gen_p pers_to_piqi_simple_person simple_relation_person_constructor else [];
         baseprefix = base_prefix;

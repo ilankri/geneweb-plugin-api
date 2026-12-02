@@ -122,6 +122,15 @@ let title_to_piqi_title ~conf t =
           ; nth
           }
 
+let title_to_saisie_read_piqi_title ~conf t : Api_saisie_read_piqi.title =
+  let title = title_to_piqi_title ~conf t in
+  {title_type = title.title_type;
+   name = title.name;
+   title = title.title;
+   fief = title.fief;
+   date_begin = title.date_begin;
+   date_end = title.date_end;
+   nth = title.nth}
 
 (**/**) (* Convertion d'une date. *)
 

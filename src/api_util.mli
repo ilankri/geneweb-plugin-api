@@ -46,6 +46,11 @@ val piqi_of_witness_kind :
 val title_to_piqi_title :
   conf:Geneweb.Config.config -> string Def.gen_title -> Api_piqi.title
 
+val title_to_saisie_read_piqi_title :
+  conf:Geneweb.Config.config ->
+  string Def.gen_title ->
+  Api_saisie_read_piqi.title
+
 val get_visibility :
   Geneweb.Config.config ->
   Gwdb.base ->
